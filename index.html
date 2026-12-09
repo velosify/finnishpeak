@@ -175,6 +175,9 @@ footer a{color:#fff;font-weight:700;text-decoration:none}
 /* scroll reveal */
 .js .reveal{opacity:0;transform:translateY(34px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0s)}
 .js .reveal.shown{opacity:1;transform:none}
+.js .card.reveal{transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0s)}
+.js .card.reveal.done{transition:box-shadow .35s var(--ease),transform .35s var(--ease),border-color .35s;transition-delay:0s}
+.js .card.reveal.shown:hover{transform:translateY(-6px)}
 
 /* ---------- tablet / phone ---------- */
 @media (max-width:900px){
@@ -280,12 +283,12 @@ footer a{color:#fff;font-weight:700;text-decoration:none}
         <h3>Stops leaks</h3>
         <p>The sealant fills cracks, seams and worn spots so water stays out of your home.</p>
       </div>
-      <div class="card reveal" style="--d:.18s">
+      <div class="card reveal" style="--d:.25s">
         <div class="icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M4.9 6.5l14.2 11M19.1 6.5L4.9 17.5"/><path d="M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5"/></svg></div>
         <h3>Built for UP weather</h3>
         <p>A protective layer against heavy snow, ice, freeze-thaw cycles and summer sun.</p>
       </div>
-      <div class="card reveal" style="--d:.31s">
+      <div class="card reveal" style="--d:.45s">
         <div class="icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
         <h3>Adds years of life</h3>
         <p>Extend the life of the roof you have and put off the cost of a full replacement.</p>
@@ -390,7 +393,16 @@ footer a{color:#fff;font-weight:700;text-decoration:none}
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add('shown'); io.unobserve(en.target); }
+        if (en.isIntersecting) {
+          var el = en.target;
+          el.classList.add('shown'); io.unobserve(el);
+          // after the reveal finishes, cards switch to quick hover motion
+          if (el.classList.contains('card')) {
+            el.addEventListener('transitionend', function f(ev) {
+              if (ev.propertyName === 'opacity') { el.classList.add('done'); el.removeEventListener('transitionend', f); }
+            });
+          }
+        }
       });
     }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
     items.forEach(function (el) { io.observe(el); });
