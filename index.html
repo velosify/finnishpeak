@@ -34,9 +34,11 @@ h1,h2,h3{font-family:'Barlow',sans-serif;line-height:1.02;margin:0}
 .topbar a:hover{text-decoration:underline}
 .dot{opacity:.6}
 
-.hero{position:relative;color:#fff;background:#0B1F3A url('images/hero.jpg') center/cover no-repeat;min-height:760px;display:flex;flex-direction:column}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,16,34,.88) 0%,rgba(5,16,34,.62) 55%,rgba(5,16,34,.35) 100%)}
-.hero>*{position:relative}
+.hero{position:relative;overflow:hidden;color:#fff;background:#0B1F3A;min-height:760px;display:flex;flex-direction:column}
+/* hero photo */
+.hero::before{content:"";position:absolute;inset:0;background:url('images/hero.jpg') center/cover no-repeat}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,16,34,.9) 0%,rgba(5,16,34,.65) 50%,rgba(5,16,34,.2) 100%)}
+.hero>*{position:relative;z-index:1}
 nav.main{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding:28px 0}
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none}
 .logo-mark{width:58px;height:58px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;flex:none}
