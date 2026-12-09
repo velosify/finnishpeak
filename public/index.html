@@ -4,158 +4,259 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Finnish Peak | Roof Sealant | Laurium, MI</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 40%27%3E%3Crect width=%2740%27 height=%2740%27 rx=%278%27 fill=%27%2315212B%27/%3E%3Cpath d=%27M4 30 L20 10 L36 30%27 stroke=%27%23E8834F%27 stroke-width=%273.5%27 fill=%27none%27/%3E%3Cpath d=%27M12 30 L20 20 L28 30%27 stroke=%27%23F4F2EC%27 stroke-width=%273%27 fill=%27none%27/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 40%27%3E%3Crect width=%2740%27 height=%2740%27 rx=%278%27 fill=%27%23002F6C%27/%3E%3Cpath d=%27M5 29 L20 11 L35 29%27 stroke=%27%23FFFFFF%27 stroke-width=%273.5%27 fill=%27none%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
 <meta property="og:title" content="Finnish Peak | Roof Sealant | Laurium, MI">
 <meta property="og:description" content="We seal roofs to stop leaks and make them last longer. Call 906-369-2886 for an estimate.">
 <meta name="description" content="Finnish Peak seals roofs to stop leaks and make them last longer. Laurium, MI. Call 906-369-2886 for an estimate.">
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700;800&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#F4F2EC}
-a{color:#A84C22}a:hover{color:#7F3815}
-input:focus{outline:2px solid #A84C22;outline-offset:1px}
-</style>
+:root{
+  --blue:#002F6C;      /* Finland flag blue */
+  --blue-hover:#0A3F87;
+  --blue-light:#8DB8FF; /* readable blue on dark photo */
+  --ink:#0E1B2C;
+  --muted:#4A5868;
+  --bg:#F4F6F9;
+  --line:#DCE3EC;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Open Sans',system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.6}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+h1,h2,h3{font-family:'Barlow',sans-serif;line-height:1.02;margin:0}
 
-<style>html{scroll-behavior:smooth}</style>
+.topbar{background:var(--blue);color:#fff;font-size:15px}
+.topbar .wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;padding:11px 32px;text-align:center}
+.topbar b{font-weight:700}
+.topbar a{text-decoration:none}
+.topbar a:hover{text-decoration:underline}
+.dot{opacity:.6}
+
+.hero{position:relative;color:#fff;background:#0B1F3A url('images/hero.jpg') center/cover no-repeat;min-height:760px;display:flex;flex-direction:column}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,16,34,.88) 0%,rgba(5,16,34,.62) 55%,rgba(5,16,34,.35) 100%)}
+.hero>*{position:relative}
+nav.main{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding:28px 0}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo-mark{width:58px;height:58px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.logo-text{font-family:'Barlow',sans-serif;font-weight:800;font-size:30px;line-height:.95;text-transform:uppercase;letter-spacing:.02em}
+.logo-text small{display:block;font-size:13px;font-weight:600;letter-spacing:.22em;color:var(--blue-light)}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:30px;font-size:17px;font-weight:600}
+.links a{text-decoration:none}
+.links a:hover,.links a.on{color:var(--blue-light)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:6px;font-weight:700;font-size:17px;text-decoration:none;border:2px solid transparent;cursor:pointer;font-family:inherit;transition:background .15s}
+.links a.btn{color:#fff}
+.btn-blue{background:var(--blue);color:#fff;border-color:var(--blue)}
+.btn-blue:hover{background:var(--blue-hover);border-color:var(--blue-hover)}
+.btn-white{background:#fff;color:var(--blue)}
+.btn-white:hover{background:#E8EEF7}
+.btn-ghost{border-color:#fff;color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.hero-body{flex:1;display:flex;flex-direction:column;justify-content:center;padding:40px 32px 90px}
+.hero-inner{max-width:760px}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:10px 20px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.pill i{width:9px;height:9px;border-radius:50%;background:var(--blue-light)}
+.hero h1{font-size:clamp(52px,8vw,96px);font-weight:800;text-transform:uppercase;margin:28px 0 22px}
+.hero h1 span{color:var(--blue-light)}
+.hero p.lead{font-size:21px;margin:0;color:#E4EAF2;max-width:600px}
+.cta{display:flex;flex-wrap:wrap;gap:16px;margin-top:34px}
+.checks{display:flex;flex-wrap:wrap;gap:12px 30px;margin-top:34px;font-weight:600;font-size:16px}
+.checks span{display:flex;align-items:center;gap:9px}
+
+section.band{padding:100px 0}
+.eyebrow{display:flex;align-items:center;gap:10px;color:var(--blue);font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:16px}
+.eyebrow i{width:28px;height:3px;background:var(--blue)}
+h2{font-size:clamp(38px,5vw,56px);font-weight:800;text-transform:uppercase}
+h2 span{color:var(--blue)}
+.sub{font-size:18px;color:var(--muted);max-width:680px;margin:18px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:24px;margin-top:52px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:34px;transition:box-shadow .2s,transform .2s}
+.card:hover{box-shadow:0 14px 34px rgba(0,47,108,.12);transform:translateY(-3px)}
+.icon{width:62px;height:62px;border-radius:10px;background:var(--blue);display:flex;align-items:center;justify-content:center}
+.card h3{font-size:25px;font-weight:700;margin:22px 0 10px}
+.card p{margin:0;color:var(--muted);font-size:16px}
+.steps{background:var(--bg)}
+.num{font-family:'Barlow',sans-serif;font-weight:800;font-size:64px;line-height:1;color:var(--blue)}
+.step h3{font-size:24px;font-weight:700;margin:12px 0 8px}
+.step p{margin:0;color:var(--muted)}
+
+.strip{background:var(--blue);color:#fff;padding:56px 0}
+.strip .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
+.strip h2{font-size:clamp(30px,4vw,44px)}
+
+.est{display:flex;flex-wrap:wrap;gap:60px;align-items:flex-start}
+.est-info{flex:1 1 360px;min-width:0}
+.est-form{flex:1 1 500px;min-width:0;background:#fff;border:1px solid var(--line);border-top:5px solid var(--blue);border-radius:10px;padding:38px;box-shadow:0 14px 40px rgba(14,27,44,.08)}
+.phone-big{display:flex;align-items:center;gap:16px;margin-top:34px;text-decoration:none}
+.phone-big .ic{width:58px;height:58px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;flex:none}
+.phone-big b{font-family:'Barlow',sans-serif;font-size:38px;font-weight:800;color:var(--blue)}
+.addr{margin-top:24px;color:var(--muted);font-size:17px}
+form{display:flex;flex-direction:column;gap:18px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px}
+.field{display:flex;flex-direction:column;gap:6px}
+label{font-size:14px;font-weight:700}
+input{font:inherit;font-size:16px;padding:14px;border:1px solid #B7C2D0;border-radius:6px;background:#FAFBFD}
+input:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
+.err{margin:0;color:#A3261B;font-size:15px}
+.thanks{text-align:center;padding:40px 8px}
+.thanks h3{font-size:32px;margin:16px 0 8px}
+.thanks p{margin:0;color:var(--muted)}
+
+footer{background:#06142A;color:#B9C4D3;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding:40px 32px}
+footer b{font-family:'Barlow',sans-serif;font-size:22px;color:#fff;text-transform:uppercase;letter-spacing:.03em}
+footer a{color:#fff;font-weight:700;text-decoration:none}
+
+.float-call{position:fixed;right:24px;bottom:24px;width:64px;height:64px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,47,108,.45);z-index:50}
+.float-call:hover{background:var(--blue-hover)}
+
+@media (max-width:760px){
+  .links{gap:18px;font-size:15px}
+  .hero{min-height:0}
+  .hero-body{padding:20px 20px 70px}
+  section.band{padding:72px 0}
+  .wrap{padding:0 20px}
+  .est-form{padding:26px}
+}
+</style>
 </head>
 <body>
 
-<div style="font-family: Inter, system-ui, sans-serif; color: #15212B; background: #F4F2EC; width: 100%">
+<div class="topbar">
+  <div class="wrap">
+    <span>Located in Laurium, Michigan</span><span class="dot">·</span>
+    <span><b>CALL FOR AN ESTIMATE</b></span><span class="dot">·</span>
+    <a href="tel:9063692886">Phone: <b>906-369-2886</b></a>
+  </div>
+</div>
 
-<header style="background: #15212B; color: #F4F2EC">
-<div style="max-width: 1200px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
-<div style="display: flex; align-items: center; gap: 12px">
-<svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M4 30 L20 10 L36 30" stroke="#E8834F" stroke-width="3.5" stroke-linejoin="round"/><path d="M12 30 L20 20 L28 30" stroke="#F4F2EC" stroke-width="3" stroke-linejoin="round"/></svg>
-<div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 28px; letter-spacing: 0.04em; text-transform: uppercase">Finnish Peak</div>
-</div>
-<nav style="display: flex; flex-wrap: wrap; gap: 24px; align-items: center; font-size: 15px; font-weight: 500">
-<a href="#how" style="color: #F4F2EC; text-decoration: none">How it works</a>
-<a href="#estimate" style="color: #F4F2EC; text-decoration: none">Get an estimate</a>
-<a href="tel:9063692886" style="background: #E8834F; color: #15212B; text-decoration: none; padding: 12px 18px; border-radius: 6px; font-weight: 600; min-height: 20px">Call 906-369-2886</a>
-</nav>
-</div>
+<header class="hero" id="home">
+  <div class="wrap">
+    <nav class="main" aria-label="Main">
+      <a href="#home" class="logo" aria-label="Finnish Peak home">
+        <span class="logo-mark"><svg width="36" height="36" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M4 30 L20 10 L36 30" stroke="#002F6C" stroke-width="4" stroke-linejoin="round"/><path d="M12 30 L20 20 L28 30" stroke="#8DB8FF" stroke-width="3" stroke-linejoin="round"/></svg></span>
+        <span class="logo-text">Finnish Peak<small>Roof Sealant</small></span>
+      </a>
+      <div class="links">
+        <a href="#home" class="on">Home</a>
+        <a href="#why">Why Seal</a>
+        <a href="#how">How It Works</a>
+        <a href="#estimate">Contact</a>
+        <a href="#estimate" class="btn btn-blue">Get an Estimate</a>
+      </div>
+    </nav>
+  </div>
+  <div class="wrap hero-body">
+    <div class="hero-inner">
+      <span class="pill"><i></i>Roof sealant in Laurium, MI</span>
+      <h1>Seal your roof.<br>Make it <span>last longer.</span></h1>
+      <p class="lead">Finnish Peak applies a protective sealant over your existing roof. It stops leaks, shields it from Copper Country winters and adds years before you need a replacement.</p>
+      <div class="cta">
+        <a href="#estimate" class="btn btn-blue">Get an Estimate</a>
+        <a href="tel:9063692886" class="btn btn-ghost"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Call 906-369-2886</a>
+      </div>
+      <div class="checks">
+        <span><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#8DB8FF"/><path d="M7 12.5l3 3 7-7" stroke="#002F6C" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Stops leaks</span>
+        <span><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#8DB8FF"/><path d="M7 12.5l3 3 7-7" stroke="#002F6C" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Extends roof life</span>
+        <span><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#8DB8FF"/><path d="M7 12.5l3 3 7-7" stroke="#002F6C" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Laurium, Michigan</span>
+      </div>
+    </div>
+  </div>
 </header>
 
-<section style="background: #15212B; color: #F4F2EC; border-top: 1px solid #2A3A47">
-<div style="max-width: 1200px; margin: 0 auto; padding: 88px 32px 104px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
-<div style="flex: 1 1 520px; min-width: 0">
-<div style="font-size: 14px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #E8834F; margin-bottom: 20px">Roof sealant · Laurium, Michigan</div>
-<h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 84px; line-height: 0.95; text-transform: uppercase; letter-spacing: 0.01em">Seal your roof.<br>Make it last longer.</h1>
-<p style="margin: 28px 0 0; font-size: 20px; line-height: 1.55; color: #C9D1D8; max-width: 540px">Finnish Peak applies a protective sealant over your existing roof. It stops leaks, shields it from Copper Country winters and adds years before you need a replacement.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px">
-<a href="#estimate" style="background: #E8834F; color: #15212B; text-decoration: none; padding: 16px 26px; border-radius: 6px; font-weight: 600; font-size: 17px">Request an estimate</a>
-<a href="tel:9063692886" style="border: 2px solid #F4F2EC; color: #F4F2EC; text-decoration: none; padding: 14px 24px; border-radius: 6px; font-weight: 600; font-size: 17px">Call 906-369-2886</a>
-</div>
-</div>
-<div aria-hidden="true" style="flex: 1 1 400px; min-width: 0; aspect-ratio: 4 / 3; background: #22323F; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #8FA0AE; font-size: 15px"><svg width="60%" viewBox="0 0 40 40" fill="none"><path d="M4 30 L20 10 L36 30" stroke="#E8834F" stroke-width="2.5" stroke-linejoin="round"/><path d="M12 30 L20 20 L28 30" stroke="#F4F2EC" stroke-width="2" stroke-linejoin="round"/></svg></div>
-</div>
+<section class="band" id="why">
+  <div class="wrap">
+    <div class="eyebrow"><i></i>Why seal</div>
+    <h2>Seal it instead of <span>replacing it</span></h2>
+    <p class="sub">A full tear-off is expensive and disruptive. A quality sealant coating renews the roof you already have.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.7S5 10 5 14.5a7 7 0 0 0 14 0C19 10 12 2.7 12 2.7z"/><path d="M4 4l16 16"/></svg></div>
+        <h3>Stops leaks</h3>
+        <p>The sealant fills cracks, seams and worn spots so water stays out of your home.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M4.9 6.5l14.2 11M19.1 6.5L4.9 17.5"/><path d="M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5"/></svg></div>
+        <h3>Built for UP weather</h3>
+        <p>A protective layer against heavy snow, ice, freeze-thaw cycles and summer sun.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <h3>Adds years of life</h3>
+        <p>Extend the life of the roof you have and put off the cost of a full replacement.</p>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section id="how" style="max-width: 1200px; margin: 0 auto; padding: 96px 32px">
-<h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 52px; text-transform: uppercase; line-height: 1">Why seal instead of replace</h2>
-<p style="margin: 16px 0 0; font-size: 18px; line-height: 1.6; color: #44525E; max-width: 680px">A full tear-off is expensive and disruptive. A quality sealant coating renews the surface you already have.</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; margin-top: 48px">
-<div style="background: #FFFFFF; border-radius: 10px; padding: 32px; border: 1px solid #E2DED4">
-<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#A84C22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.7C12 2.7 5 10 5 14.5a7 7 0 0 0 14 0C19 10 12 2.7 12 2.7z"/><path d="M4 4l16 16"/></svg>
-<h3 style="margin: 18px 0 8px; font-size: 21px; font-weight: 600">Stops leaks</h3>
-<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #44525E">The sealant fills cracks, seams and worn spots so water stays out of your home.</p>
-</div>
-<div style="background: #FFFFFF; border-radius: 10px; padding: 32px; border: 1px solid #E2DED4">
-<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#A84C22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M4.9 6.5l14.2 11M19.1 6.5L4.9 17.5"/><path d="M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5"/></svg>
-<h3 style="margin: 18px 0 8px; font-size: 21px; font-weight: 600">Built for UP weather</h3>
-<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #44525E">A protective layer against heavy snow, ice, freeze-thaw cycles and summer sun.</p>
-</div>
-<div style="background: #FFFFFF; border-radius: 10px; padding: 32px; border: 1px solid #E2DED4">
-<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#A84C22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-<h3 style="margin: 18px 0 8px; font-size: 21px; font-weight: 600">Adds years of life</h3>
-<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #44525E">Extend the life of the roof you have and put off the cost of a full replacement.</p>
-</div>
-</div>
+<section class="band steps" id="how">
+  <div class="wrap">
+    <div class="eyebrow"><i></i>How it works</div>
+    <h2>Three simple <span>steps</span></h2>
+    <div class="grid">
+      <div class="step"><div class="num">01</div><h3>Reach out</h3><p>Fill out the form below or call us at 906-369-2886.</p></div>
+      <div class="step"><div class="num">02</div><h3>Get your estimate</h3><p>We look at your roof and give you a clear price for the job.</p></div>
+      <div class="step"><div class="num">03</div><h3>We seal it</h3><p>Our crew cleans, preps and applies the sealant. Your roof is protected.</p></div>
+    </div>
+  </div>
 </section>
 
-<section style="background: #E9E5DA">
-<div style="max-width: 1200px; margin: 0 auto; padding: 88px 32px">
-<h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 52px; text-transform: uppercase; line-height: 1">How it works</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px; margin-top: 44px">
-<div>
-<div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 56px; color: #A84C22; line-height: 1">01</div>
-<h3 style="margin: 10px 0 6px; font-size: 20px; font-weight: 600">Reach out</h3>
-<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #44525E">Fill out the form below or call us at 906-369-2886.</p>
+<div class="strip">
+  <div class="wrap">
+    <h2>Ready to protect your roof?</h2>
+    <a href="tel:9063692886" class="btn btn-white">Call 906-369-2886</a>
+  </div>
 </div>
-<div>
-<div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 56px; color: #A84C22; line-height: 1">02</div>
-<h3 style="margin: 10px 0 6px; font-size: 20px; font-weight: 600">Get your estimate</h3>
-<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #44525E">We look at your roof and give you a clear price for the job.</p>
-</div>
-<div>
-<div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 56px; color: #A84C22; line-height: 1">03</div>
-<h3 style="margin: 10px 0 6px; font-size: 20px; font-weight: 600">We seal it</h3>
-<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #44525E">Our crew cleans, preps and applies the sealant. Your roof is protected.</p>
-</div>
-</div>
-</div>
+
+<section class="band" id="estimate">
+  <div class="wrap est">
+    <div class="est-info">
+      <div class="eyebrow"><i></i>Contact</div>
+      <h2>Get an <span>estimate</span></h2>
+      <p class="sub">Leave your info and we'll get back to you. Prefer to talk? Give us a call.</p>
+      <a href="tel:9063692886" class="phone-big">
+        <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span>
+        <b>906-369-2886</b>
+      </a>
+      <div class="addr">521 Isle Royal St<br>Laurium, MI 49913</div>
+    </div>
+
+    <div class="est-form">
+      <div id="fp-form-wrap">
+        <form id="fp-form" action="https://api.web3forms.com/submit" method="POST">
+          <!-- Web3Forms config: replace YOUR_ACCESS_KEY below -->
+          <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY">
+          <input type="hidden" name="subject" value="New Estimate Request: Finnish Peak">
+          <input type="hidden" name="from_name" value="Finnish Peak Website">
+          <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+          <div class="field"><label for="fp-name">Name</label><input id="fp-name" name="name" type="text" required autocomplete="name"></div>
+          <div class="row">
+            <div class="field"><label for="fp-email">Email</label><input id="fp-email" name="email" type="email" required autocomplete="email"></div>
+            <div class="field"><label for="fp-phone">Phone</label><input id="fp-phone" name="phone" type="tel" required autocomplete="tel"></div>
+          </div>
+          <div class="field"><label for="fp-address">Property address</label><input id="fp-address" name="address" type="text" required autocomplete="street-address"></div>
+          <p id="fp-error" class="err" role="alert" hidden>Something went wrong. Please try again or call 906-369-2886.</p>
+          <button id="fp-submit" type="submit" class="btn btn-blue">Submit</button>
+        </form>
+      </div>
+      <div id="fp-thanks" class="thanks" hidden>
+        <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#002F6C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>
+        <h3>Thanks, we got it!</h3>
+        <p>We'll reach out soon about your estimate. Need us sooner? Call 906-369-2886.</p>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section id="estimate" style="max-width: 1200px; margin: 0 auto; padding: 96px 32px; display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start">
-<div style="flex: 1 1 380px; min-width: 0">
-<h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 52px; text-transform: uppercase; line-height: 1">Get an estimate</h2>
-<p style="margin: 18px 0 0; font-size: 18px; line-height: 1.6; color: #44525E">Leave your info and we'll get back to you. Prefer to talk? Give us a call.</p>
-<a href="tel:9063692886" style="display: flex; align-items: center; gap: 14px; margin-top: 32px; text-decoration: none; color: #15212B">
-<span style="width: 52px; height: 52px; border-radius: 50%; background: #15212B; display: flex; align-items: center; justify-content: center; flex: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E8834F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>
-<span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 36px">906-369-2886</span>
-</a>
-<div style="margin-top: 24px; font-size: 16px; line-height: 1.6; color: #44525E">521 Isle Royal St<br>Laurium, MI 49913</div>
-</div>
-
-<div style="flex: 1 1 480px; min-width: 0; background: #FFFFFF; border: 1px solid #E2DED4; border-radius: 12px; padding: 36px; box-sizing: border-box">
-<div id="fp-form-wrap">
-<form id="fp-form" action="https://api.web3forms.com/submit" method="POST" style="display: flex; flex-direction: column; gap: 18px">
-<!-- Web3Forms config: replace YOUR_ACCESS_KEY below -->
-<input type="hidden" name="access_key" value="YOUR_ACCESS_KEY">
-<input type="hidden" name="subject" value="New Estimate Request: Finnish Peak">
-<input type="hidden" name="from_name" value="Finnish Peak Website">
-<input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
-<div style="display: flex; flex-direction: column; gap: 6px">
-<label for="fp-name" style="font-size: 14px; font-weight: 600">Name</label>
-<input id="fp-name" name="name" type="text" required autocomplete="name" style="font: inherit; font-size: 16px; padding: 13px 14px; border: 1px solid #B9B3A6; border-radius: 6px; background: #FBFAF7">
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 18px">
-<div style="display: flex; flex-direction: column; gap: 6px">
-<label for="fp-email" style="font-size: 14px; font-weight: 600">Email</label>
-<input id="fp-email" name="email" type="email" required autocomplete="email" style="font: inherit; font-size: 16px; padding: 13px 14px; border: 1px solid #B9B3A6; border-radius: 6px; background: #FBFAF7">
-</div>
-<div style="display: flex; flex-direction: column; gap: 6px">
-<label for="fp-phone" style="font-size: 14px; font-weight: 600">Phone</label>
-<input id="fp-phone" name="phone" type="tel" required autocomplete="tel" style="font: inherit; font-size: 16px; padding: 13px 14px; border: 1px solid #B9B3A6; border-radius: 6px; background: #FBFAF7">
-</div>
-</div>
-<div style="display: flex; flex-direction: column; gap: 6px">
-<label for="fp-address" style="font-size: 14px; font-weight: 600">Property address</label>
-<input id="fp-address" name="address" type="text" required autocomplete="street-address" style="font: inherit; font-size: 16px; padding: 13px 14px; border: 1px solid #B9B3A6; border-radius: 6px; background: #FBFAF7">
-</div>
-<p id="fp-error" role="alert" hidden style="margin: 0; font-size: 15px; color: #A3261B">Something went wrong. Please try again or call 906-369-2886.</p>
-<button id="fp-submit" type="submit" style="margin-top: 6px; font: inherit; font-size: 17px; font-weight: 600; background: #A84C22; color: #FFFFFF; border: 0; border-radius: 6px; padding: 16px 24px; cursor: pointer">Submit</button>
-</form>
-</div>
-<div id="fp-thanks" hidden>
-<div style="text-align: center; padding: 40px 8px">
-<svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#A84C22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>
-<h3 style="margin: 16px 0 8px; font-size: 26px; font-weight: 600">Thanks, we got it!</h3>
-<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #44525E">We'll reach out soon about your estimate. Need us sooner? Call 906-369-2886.</p>
-</div>
-</div>
-</div>
-</section>
-
-<footer style="background: #15212B; color: #C9D1D8">
-<div style="max-width: 1200px; margin: 0 auto; padding: 40px 32px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; font-size: 15px">
-<div><span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 22px; text-transform: uppercase; color: #F4F2EC; letter-spacing: 0.04em">Finnish Peak</span> · 521 Isle Royal St, Laurium, MI 49913</div>
-<a href="tel:9063692886" style="color: #E8834F; text-decoration: none; font-weight: 600">906-369-2886</a>
-</div>
+<footer>
+  <div class="wrap">
+    <div><b>Finnish Peak</b> · 521 Isle Royal St, Laurium, MI 49913</div>
+    <a href="tel:9063692886">906-369-2886</a>
+  </div>
 </footer>
 
-</div>
+<a href="tel:9063692886" class="float-call" aria-label="Call Finnish Peak"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></a>
 
 <script>
 document.getElementById('fp-form').addEventListener('submit', async function (e) {
