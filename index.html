@@ -89,7 +89,7 @@ nav.main{display:flex;align-items:center;justify-content:space-between;gap:20px;
 .hero-bg{position:absolute;inset:0;background:url('images/hero.jpg') center/cover no-repeat;transform-origin:70% 60%;animation:kenburns 26s ease-in-out infinite alternate;will-change:transform}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,16,34,.9) 0%,rgba(5,16,34,.62) 48%,rgba(5,16,34,.12) 100%),linear-gradient(0deg,rgba(5,16,34,.55),transparent 35%)}
 @keyframes kenburns{from{transform:scale(1.02)}to{transform:scale(1.14) translate(-1.5%,-1%)}}
-.hero-body{position:relative;z-index:2;width:100%;padding-top:118px;padding-bottom:90px}
+.hero-body{position:relative;z-index:2;width:100%;padding-top:118px;padding-bottom:130px}
 .hero-inner{max-width:820px}
 .hero-logo{display:block;width:clamp(200px,21vw,310px);height:auto;margin:0 0 24px -4px;filter:drop-shadow(0 6px 24px rgba(0,0,0,.45))}
 .js .hero-logo{opacity:0;transform:translateY(18px) scale(.94);animation:logoIn 1.2s var(--ease) .1s forwards}
@@ -112,6 +112,54 @@ nav.main{display:flex;align-items:center;justify-content:space-between;gap:20px;
 .js .hero h1 .line > span{transform:translateY(105%);animation:rise 1s var(--ease) forwards;animation-delay:var(--d,0s)}
 @keyframes up{to{opacity:1;transform:none}}
 @keyframes rise{to{transform:none}}
+
+/* ---------- savings slider ---------- */
+.savings{position:relative;z-index:3;margin-top:-70px;padding-bottom:clamp(40px,6vw,70px)}
+.sv-card{background:#fff;border-radius:20px;box-shadow:0 30px 70px rgba(6,20,42,.22);padding:clamp(26px,4vw,52px);border:1px solid var(--line)}
+.sv-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 30px}
+.sv-head h2{font-size:clamp(30px,4.2vw,48px)}
+.sv-head p{margin:0;color:var(--muted);font-size:16px;max-width:380px}
+.sv-slider{position:relative;margin:clamp(56px,7vw,72px) 0 10px;padding:0 4px}
+.sv-bubble{position:absolute;bottom:calc(100% + 14px);left:var(--p,50%);transform:translateX(-50%);background:var(--blue);color:#fff;font-family:'Barlow',sans-serif;font-weight:700;font-size:20px;white-space:nowrap;padding:8px 16px;border-radius:12px;box-shadow:0 10px 24px rgba(0,47,108,.35);pointer-events:none;transition:transform .2s var(--ease)}
+.sv-bubble::after{content:"";position:absolute;left:50%;top:100%;margin-left:-8px;border:8px solid transparent;border-top-color:var(--blue)}
+.sv-slider.dragging .sv-bubble{transform:translateX(-50%) scale(1.08)}
+.sv-range{-webkit-appearance:none;appearance:none;width:100%;height:14px;border-radius:999px;margin:0;cursor:pointer;
+  background:linear-gradient(90deg,var(--blue) 0 var(--p,50%),#E3E9F1 var(--p,50%) 100%)}
+.sv-range:focus-visible{outline:3px solid #8DB8FF;outline-offset:6px}
+.sv-range::-webkit-slider-thumb{-webkit-appearance:none;width:40px;height:40px;border-radius:50%;background:#fff;border:6px solid var(--blue);box-shadow:0 6px 18px rgba(0,47,108,.35);cursor:grab;transition:transform .2s var(--ease)}
+.sv-range::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:#fff;border:6px solid var(--blue);box-shadow:0 6px 18px rgba(0,47,108,.35);cursor:grab}
+.sv-range:active::-webkit-slider-thumb{transform:scale(1.15);cursor:grabbing}
+.sv-hint .sv-range::-webkit-slider-thumb{animation:thumbPulse 1.6s ease-in-out infinite}
+@keyframes thumbPulse{0%,100%{box-shadow:0 6px 18px rgba(0,47,108,.35),0 0 0 0 rgba(0,47,108,.35)}50%{box-shadow:0 6px 18px rgba(0,47,108,.35),0 0 0 14px rgba(0,47,108,0)}}
+.sv-scale{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;font-weight:600;margin-top:12px}
+.sv-grid{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:clamp(14px,2vw,22px);margin-top:clamp(30px,4vw,44px)}
+.sv-box{border:1px solid var(--line);border-radius:14px;padding:clamp(18px,2.4vw,26px)}
+.sv-label{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.sv-num{font-family:'Barlow',sans-serif;font-weight:800;font-size:clamp(32px,3.6vw,46px);line-height:1.05;margin-top:6px;font-variant-numeric:tabular-nums}
+.sv-sub{font-size:14px;color:var(--muted);margin-top:4px}
+.sv-new .sv-num{color:#8A96A6;text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:rgba(163,38,27,.7)}
+.sv-ours .sv-num{color:var(--blue)}
+.sv-save{background:var(--blue);border-color:var(--blue);color:#fff;position:relative;overflow:hidden}
+.sv-save::before{content:"";position:absolute;inset:-40%;background:radial-gradient(circle at 30% 30%,rgba(141,184,255,.35),transparent 50%);animation:drift 10s ease-in-out infinite alternate}
+.sv-save > *{position:relative}
+.sv-save .sv-label,.sv-save .sv-sub{color:#C9D8EE}
+.sv-save .sv-num{font-size:clamp(40px,4.8vw,62px);color:#fff}
+.sv-save .sv-num.pop{animation:pop .35s var(--ease)}
+@keyframes pop{50%{transform:scale(1.05)}}
+.sv-bars{margin-top:clamp(26px,3.6vw,38px);display:grid;gap:12px}
+.sv-bar{display:grid;grid-template-columns:150px 1fr;align-items:center;gap:14px;font-size:14px;font-weight:700}
+.sv-track{height:16px;border-radius:999px;background:#EEF2F7;overflow:hidden}
+.sv-track i{display:block;height:100%;border-radius:999px;transition:width .5s var(--ease)}
+.sv-track .b-new{background:#B9C3D0}
+.sv-track .b-ours{background:var(--blue)}
+.sv-note{margin:18px 0 0;font-size:13px;color:var(--muted)}
+@media (max-width:900px){.sv-grid{grid-template-columns:1fr 1fr}.sv-save{grid-column:1 / -1}}
+@media (max-width:760px){
+  .savings{margin-top:-40px}
+  .sv-grid{grid-template-columns:1fr}
+  .sv-bar{grid-template-columns:1fr;gap:6px}
+  .sv-bubble{font-size:17px;padding:7px 12px}
+}
 
 /* ---------- sections ---------- */
 section.band{padding:clamp(72px,10vw,120px) 0}
@@ -206,7 +254,7 @@ footer a{color:#fff;font-weight:700;text-decoration:none}
   .site-head.scrolled .logo img{height:44px}
   .hero-bg{background-image:url('images/hero-mobile.jpg');background-position:center bottom;transform-origin:60% 80%}
   .hero::after{background:linear-gradient(180deg,rgba(5,16,34,.7) 0%,rgba(5,16,34,.45) 32%,rgba(5,16,34,.6) 58%,rgba(5,16,34,.94) 100%)}
-  .hero-body{padding-top:96px;padding-bottom:64px}
+  .hero-body{padding-top:96px;padding-bottom:84px}
   .hero-logo{width:min(54vw,230px);margin-bottom:18px}
   .hero h1{font-size:clamp(30px,8.4vw,40px);margin-bottom:14px}
   .hero p.lead{font-size:16.5px}
@@ -273,8 +321,50 @@ footer a{color:#fff;font-weight:700;text-decoration:none}
       </ul>
     </div>
   </div>
-  <a href="#why" class="scroll-cue" aria-label="Scroll down"></a>
 </header>
+
+<section class="savings" id="savings" aria-labelledby="sv-title">
+  <div class="wrap">
+    <div class="sv-card reveal">
+      <div class="sv-head">
+        <h2 id="sv-title">See how much you <span>save</span></h2>
+        <p>Drag the slider to your home's size and compare a Finnish Peak restore with a full roof replacement.</p>
+      </div>
+
+      <div class="sv-slider sv-hint" id="sv-slider">
+        <output class="sv-bubble" id="sv-bubble" for="sv-range">1,800 sq ft</output>
+        <label for="sv-range" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Home size in square feet</label>
+        <input class="sv-range" id="sv-range" type="range" min="800" max="4000" step="50" value="1800">
+        <div class="sv-scale"><span>800 sq ft</span><span>4,000 sq ft</span></div>
+      </div>
+
+      <div class="sv-grid" aria-live="polite">
+        <div class="sv-box sv-new">
+          <div class="sv-label">New roof</div>
+          <div class="sv-num" id="sv-new">$9,900</div>
+          <div class="sv-sub">Typical full replacement</div>
+        </div>
+        <div class="sv-box sv-ours">
+          <div class="sv-label">Finnish Peak restore</div>
+          <div class="sv-num" id="sv-ours">$1,800</div>
+          <div class="sv-sub">Sealant treatment</div>
+        </div>
+        <div class="sv-box sv-save">
+          <div class="sv-label">You save</div>
+          <div class="sv-num" id="sv-save">$8,100</div>
+          <div class="sv-sub"><span id="sv-pct">82%</span> less than replacing your roof</div>
+        </div>
+      </div>
+
+      <div class="sv-bars" aria-hidden="true">
+        <div class="sv-bar"><span>New roof</span><div class="sv-track"><i class="b-new" style="width:100%"></i></div></div>
+        <div class="sv-bar"><span>Finnish Peak</span><div class="sv-track"><i class="b-ours" id="sv-bar-ours" style="width:18%"></i></div></div>
+      </div>
+
+      <p class="sv-note">Estimates only. Replacement cost uses an average of $5.50 per sq ft for asphalt shingle roofs in Michigan. Your exact price comes with your estimate.</p>
+    </div>
+  </div>
+</section>
 
 <section class="band" id="why">
   <div class="wrap">
@@ -411,6 +501,72 @@ footer a{color:#fff;font-weight:700;text-decoration:none}
       var y = window.scrollY;
       if (y < window.innerHeight) bg.style.translate = '0 ' + (y * 0.25) + 'px';
     }, { passive: true });
+  }
+})();
+
+// savings slider
+(function () {
+  // ---- prices (edit these) ----
+  var NEW_ROOF_PER_SQFT = 5.50;   // typical Michigan asphalt roof replacement, per sq ft
+  var RESTORE_PER_SQFT  = 1.00;   // Finnish Peak sealant treatment, per sq ft
+  var ROOF_PER_HOME_SQFT = 1.0;   // roof area per sq ft of home
+  // ------------------------------
+  var range = document.getElementById('sv-range');
+  var wrap = document.getElementById('sv-slider');
+  var bubble = document.getElementById('sv-bubble');
+  var elNew = document.getElementById('sv-new'), elOurs = document.getElementById('sv-ours'), elSave = document.getElementById('sv-save');
+  var elPct = document.getElementById('sv-pct'), bar = document.getElementById('sv-bar-ours');
+  var min = +range.min, max = +range.max;
+  var shown = { n: 0, o: 0, s: 0 }, target = { n: 0, o: 0, s: 0 }, raf = null;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function fmt(v) { return '$' + (Math.round(v / 10) * 10).toLocaleString('en-US'); }
+  function tick() {
+    var done = true;
+    ['n','o','s'].forEach(function (k) {
+      var d = target[k] - shown[k];
+      if (Math.abs(d) > 1) { shown[k] += d * 0.18; done = false; } else shown[k] = target[k];
+    });
+    elNew.textContent = fmt(shown.n); elOurs.textContent = fmt(shown.o); elSave.textContent = fmt(shown.s);
+    raf = done ? null : requestAnimationFrame(tick);
+  }
+  function update(animate) {
+    var sq = +range.value, roof = sq * ROOF_PER_HOME_SQFT;
+    target.n = roof * NEW_ROOF_PER_SQFT; target.o = roof * RESTORE_PER_SQFT; target.s = target.n - target.o;
+    var p = (sq - min) / (max - min);
+    // keep the bubble centred over the thumb (thumb is ~40px wide)
+    var pos = 'calc(' + (p * 100) + '% + ' + (20 - p * 40) + 'px)';
+    wrap.style.setProperty('--p', pos); range.style.setProperty('--p', (p * 100) + '%');
+    bubble.textContent = sq.toLocaleString('en-US') + ' sq ft';
+    range.setAttribute('aria-valuetext', sq.toLocaleString('en-US') + ' square feet, you save about ' + fmt(target.s));
+    elPct.textContent = Math.round(target.s / target.n * 100) + '%';
+    bar.style.width = (RESTORE_PER_SQFT / NEW_ROOF_PER_SQFT * 100) + '%';
+    if (!animate || reduce) { shown = { n: target.n, o: target.o, s: target.s }; tick(); return; }
+    if (!raf) raf = requestAnimationFrame(tick);
+  }
+  range.addEventListener('input', function () { wrap.classList.remove('sv-hint'); update(true); });
+  range.addEventListener('pointerdown', function () { wrap.classList.add('dragging'); });
+  window.addEventListener('pointerup', function () {
+    if (wrap.classList.contains('dragging')) { wrap.classList.remove('dragging'); elSave.classList.remove('pop'); void elSave.offsetWidth; elSave.classList.add('pop'); }
+  });
+  update(false);
+
+  // when the card first scrolls into view, glide the slider up so people see it move
+  if (!reduce && 'IntersectionObserver' in window) {
+    var start = +range.value;
+    range.value = min; update(false);
+    var seen = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return; seen.disconnect();
+      var t0 = null, from = min, to = start, dur = 1400;
+      setTimeout(function step(ts) {
+        requestAnimationFrame(function frame(now) {
+          if (!t0) t0 = now;
+          var k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+          range.value = Math.round((from + (to - from) * e) / 50) * 50; update(true);
+          if (k < 1) requestAnimationFrame(frame);
+        });
+      }, 450);
+    }, { threshold: 0.4 });
+    seen.observe(wrap);
   }
 })();
 
