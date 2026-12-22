@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Finnish Peak | Roof Sealant | Laurium, MI</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 40%27%3E%3Crect width=%2740%27 height=%2740%27 rx=%278%27 fill=%27%23002F6C%27/%3E%3Cpath d=%27M5 29 L20 11 L35 29%27 stroke=%27%23FFFFFF%27 stroke-width=%273.5%27 fill=%27none%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <meta property="og:title" content="Finnish Peak | Roof Sealant | Laurium, MI">
 <meta property="og:description" content="We seal roofs to stop leaks and make them last longer. Call 906-369-2886 for an estimate.">
 <meta property="og:image" content="images/hero.jpg">
@@ -48,11 +49,11 @@ h1,h2,h3{font-family:'Barlow',sans-serif;line-height:1.02;margin:0;letter-spacin
 
 nav.main{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0;color:#fff;transition:padding .35s var(--ease)}
 .site-head.scrolled nav.main{padding:12px 0}
-.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
-.logo-mark{width:52px;height:52px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;flex:none;transition:transform .5s var(--ease)}
-.logo:hover .logo-mark{transform:rotate(-8deg) scale(1.05)}
-.logo-text{font-family:'Barlow',sans-serif;font-weight:800;font-size:28px;line-height:.95;text-transform:uppercase;letter-spacing:.02em}
-.logo-text small{display:block;font-size:12px;font-weight:600;letter-spacing:.24em;color:var(--blue-light);margin-top:3px}
+.logo{display:inline-flex;align-items:center;background:#fff;border-radius:12px;padding:6px 12px;box-shadow:0 6px 20px rgba(0,0,0,.22);text-decoration:none;transition:transform .4s var(--ease),padding .35s var(--ease)}
+.logo:hover{transform:translateY(-2px) scale(1.03)}
+.logo img{height:74px;width:auto;transition:height .35s var(--ease)}
+.site-head.scrolled .logo{padding:4px 10px}
+.site-head.scrolled .logo img{height:52px}
 .links{display:flex;align-items:center;gap:30px;font-size:16px;font-weight:600}
 .links a:not(.btn){text-decoration:none;position:relative;padding:6px 0}
 .links a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--blue-light);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
@@ -161,7 +162,9 @@ input:focus{outline:none;border-color:var(--blue);background:#fff;box-shadow:0 0
 
 footer{background:#06142A;color:#B9C4D3;font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 20px;padding-top:36px;padding-bottom:36px}
-footer b{font-family:'Barlow',sans-serif;font-size:22px;color:#fff;text-transform:uppercase;letter-spacing:.03em}
+.foot-brand{display:flex;align-items:center;gap:18px}
+.foot-logo{background:#fff;border-radius:10px;padding:6px 10px;flex:none}
+.foot-logo img{height:64px;width:auto}
 footer a{color:#fff;font-weight:700;text-decoration:none}
 
 .float-call{position:fixed;right:20px;bottom:20px;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));width:60px;height:60px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(0,47,108,.45);z-index:50;transform:scale(0);transition:transform .45s var(--ease),background .2s}
@@ -191,10 +194,9 @@ footer a{color:#fff;font-weight:700;text-decoration:none}
   .topbar .where,.topbar .dot{display:none}
   .topbar{font-size:13px}
   nav.main{padding:14px 0}
-  .logo-mark{width:44px;height:44px}
-  .logo-mark svg{width:30px;height:30px}
-  .logo-text{font-size:23px}
-  .logo-text small{font-size:10px}
+  .logo{padding:5px 10px;border-radius:10px}
+  .logo img{height:54px}
+  .site-head.scrolled .logo img{height:44px}
   .hero{align-items:flex-end}
   .hero-bg{background-image:url('images/hero-mobile.jpg');background-position:center bottom;transform-origin:60% 80%}
   .hero::after{background:linear-gradient(180deg,rgba(5,16,34,.7) 0%,rgba(5,16,34,.45) 32%,rgba(5,16,34,.6) 58%,rgba(5,16,34,.94) 100%)}
@@ -231,10 +233,7 @@ footer a{color:#fff;font-weight:700;text-decoration:none}
   </div>
   <div class="wrap">
     <nav class="main" aria-label="Main">
-      <a href="#home" class="logo" aria-label="Finnish Peak home">
-        <span class="logo-mark"><svg width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M4 30 L20 10 L36 30" stroke="#002F6C" stroke-width="4" stroke-linejoin="round"/><path d="M12 30 L20 20 L28 30" stroke="#8DB8FF" stroke-width="3" stroke-linejoin="round"/></svg></span>
-        <span class="logo-text">Finnish Peak<small>Roof Sealant</small></span>
-      </a>
+      <a href="#home" class="logo" aria-label="Finnish Peak home"><img src="images/logo.png" alt="Finnish Peak Roof Restore" width="433" height="260"></a>
       <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="links"><span></span></button>
       <div class="links" id="links">
         <a href="#why">Why Seal</a>
@@ -353,7 +352,7 @@ footer a{color:#fff;font-weight:700;text-decoration:none}
 
 <footer>
   <div class="wrap">
-    <div><b>Finnish Peak</b> · 521 Isle Royal St, Laurium, MI 49913</div>
+    <div class="foot-brand"><span class="foot-logo"><img src="images/logo.png" alt="Finnish Peak Roof Restore" width="433" height="260" loading="lazy"></span><span>521 Isle Royal St<br>Laurium, MI 49913</span></div>
     <a href="tel:9063692886">906-369-2886</a>
   </div>
 </footer>
