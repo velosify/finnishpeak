@@ -176,8 +176,6 @@ h2 span{color:var(--blue)}
 .card h3{font-size:clamp(22px,2vw,25px);font-weight:700;margin:20px 0 8px}
 .card p{margin:0;color:var(--muted);font-size:16px}
 
-.steps{background:var(--bg);position:relative}
-.steps .grid{position:relative}
 .step{position:relative;padding-top:6px}
 .num{font-family:'Barlow',sans-serif;font-weight:800;font-size:clamp(48px,6vw,68px);line-height:1;color:transparent;-webkit-text-stroke:2px var(--blue);transition:color .4s var(--ease)}
 .step:hover .num,.step.shown .num{color:var(--blue)}
@@ -233,6 +231,61 @@ footer a{color:#fff;font-weight:700;text-decoration:none}
 /* scroll reveal */
 .js .reveal{opacity:0;transform:translateY(34px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0s)}
 .js .reveal.shown{opacity:1;transform:none}
+
+/* ---------- content sections ---------- */
+.tint{background:var(--bg)}
+.dark{background:#06142A;color:#fff}
+.dark h2 span{color:var(--blue-light)}
+.dark .sub{color:#B9C4D3}
+.grid-3{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.grid-3 > .reveal{height:100%}
+
+.what{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(34px,5vw,70px);align-items:center}
+.ticks{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px;font-weight:600}
+.ticks li,.cand-list li{display:flex;align-items:flex-start;gap:12px}
+.ticks svg,.cand-list svg{flex:none;margin-top:2px}
+.viz{position:relative;margin:0;aspect-ratio:4/3;border-radius:18px;overflow:hidden;box-shadow:0 26px 60px rgba(6,20,42,.25)}
+.viz-layer,.viz-layer svg{position:absolute;inset:0;width:100%;height:100%}
+.viz-new{clip-path:inset(0 100% 0 0);animation:restore 7s ease-in-out infinite}
+.viz-wand{position:absolute;top:0;bottom:0;left:0;width:0;animation:wand 7s ease-in-out infinite}
+.viz-wand::before{content:"";position:absolute;top:-10%;bottom:-10%;left:-2px;width:4px;background:linear-gradient(180deg,transparent,rgba(255,255,255,.9),transparent);box-shadow:0 0 22px 6px rgba(141,184,255,.55)}
+.viz-mist{position:absolute;top:0;bottom:0;left:-60px;width:60px;background:linear-gradient(90deg,transparent,rgba(214,230,255,.45));filter:blur(6px)}
+.viz-tag{position:absolute;top:14px;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:rgba(6,20,42,.7);color:#fff;backdrop-filter:blur(4px)}
+.viz-tag-l{left:14px}.viz-tag-r{right:14px;background:var(--blue)}
+@keyframes restore{0%,8%{clip-path:inset(0 100% 0 0);opacity:1}70%,90%{clip-path:inset(0 0 0 0);opacity:1}100%{clip-path:inset(0 0 0 0);opacity:0}}
+@keyframes wand{0%,8%{left:0;opacity:1}70%{left:100%;opacity:1}76%,100%{left:100%;opacity:0}}
+
+.cand{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,56px) clamp(34px,5vw,70px);align-items:start}
+.cand-list{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.cand-list li{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:18px 20px;transition:background .3s,transform .3s var(--ease)}
+.cand-list li:hover{background:rgba(255,255,255,.09);transform:translateX(4px)}
+.cand-list b{display:block;font-size:17px;margin-bottom:2px}
+.cand-list span{color:#B9C4D3;font-size:15px}
+.cand-list span b{color:#fff}
+.cand-list svg circle{fill:var(--blue-light)}.cand-list svg path{stroke:#06142A}
+.cand-cta{grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 30px;border-top:1px solid rgba(255,255,255,.12);padding-top:clamp(24px,3vw,34px)}
+.cand-cta p{margin:0;max-width:560px;color:#D7E0EC;font-size:17px}
+.cand-cta .cta{margin:0}
+
+.faq-wrap{max-width:900px}
+.faq{margin-top:clamp(28px,4vw,44px);display:grid;gap:12px}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;transition:box-shadow .3s,border-color .3s}
+.faq-item[open]{box-shadow:0 14px 34px rgba(0,47,108,.1);border-color:transparent}
+.faq-item summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 22px;font-weight:700;font-size:17px}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary:focus-visible{outline:3px solid #8DB8FF;outline-offset:2px;border-radius:14px}
+.faq-icon{position:relative;flex:none;width:30px;height:30px;border-radius:50%;background:var(--bg);transition:background .3s,transform .4s var(--ease)}
+.faq-icon::before,.faq-icon::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;margin:-1px 0 0 -6px;background:var(--blue);border-radius:2px;transition:transform .4s var(--ease),background .3s}
+.faq-icon::after{transform:rotate(90deg)}
+.faq-item[open] .faq-icon{background:var(--blue);transform:rotate(180deg)}
+.faq-item[open] .faq-icon::before,.faq-item[open] .faq-icon::after{background:#fff}
+.faq-item[open] .faq-icon::after{transform:rotate(0)}
+.faq-a{padding:0 22px 20px;color:var(--muted);animation:up .45s var(--ease)}
+.faq-a p{margin:0}
+
+@media (max-width:900px){
+  .what,.cand{grid-template-columns:1fr}
+}
 
 /* ---------- tablet / phone ---------- */
 @media (max-width:900px){
@@ -291,9 +344,10 @@ footer a{color:#fff;font-weight:700;text-decoration:none}
       <a href="#home" class="logo" aria-label="Finnish Peak home"><img src="images/logo.png" alt="Finnish Peak Roof Restore" width="433" height="260"></a>
       <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="links"><span></span></button>
       <div class="links" id="links">
-        <a href="#why">Why Seal</a>
+        <a href="#savings">Savings</a>
+        <a href="#what">Restoration</a>
         <a href="#how">How It Works</a>
-        <a href="#estimate">Contact</a>
+        <a href="#faq">FAQ</a>
         <a href="#estimate" class="btn btn-blue">Get an Estimate</a>
       </div>
     </nav>
@@ -366,37 +420,68 @@ footer a{color:#fff;font-weight:700;text-decoration:none}
   </div>
 </section>
 
-<section class="band" id="why">
+<section class="band" id="what">
+  <div class="wrap what">
+    <div class="what-text">
+      <h2 class="reveal">What is roof <span>restoration?</span></h2>
+      <p class="sub reveal" style="--d:.1s">Asphalt shingles dry out with age. Sun, freeze-thaw cycles and wind slowly bake out the oils that keep them flexible, so they turn brittle, crack and start shedding granules.</p>
+      <p class="sub reveal" style="--d:.15s">Finnish Peak sprays a restoring sealant across your whole roof. It soaks into the shingles, brings back their flexibility and leaves a protective layer that sheds water and stands up to the weather.</p>
+      <ul class="ticks reveal" style="--d:.2s">
+        <li><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#002F6C"/><path d="M7 12.5l3 3 7-7" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>No tear-off, no dumpster, no torn-up yard</li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#002F6C"/><path d="M7 12.5l3 3 7-7" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>About 30% of the cost of a new roof</li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#002F6C"/><path d="M7 12.5l3 3 7-7" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Done in a fraction of the time of a replacement</li>
+      </ul>
+    </div>
+    <figure class="viz reveal" style="--d:.15s" aria-label="Animation of a roof being sprayed: faded shingles turn dark and restored as the spray passes over them">
+      <div class="viz-layer viz-old"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="pOld" width="80" height="44" patternUnits="userSpaceOnUse"><rect width="80" height="44" fill="#8A847B"/><rect x="1" y="1" width="38" height="20" rx="2" fill="#A59E94"/><rect x="41" y="1" width="38" height="20" rx="2" fill="#A59E94"/><rect x="-19" y="23" width="38" height="20" rx="2" fill="#A59E94"/><rect x="21" y="23" width="38" height="20" rx="2" fill="#A59E94"/><rect x="61" y="23" width="38" height="20" rx="2" fill="#A59E94"/></pattern><linearGradient id="pOldg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".35"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient></defs><rect width="400" height="300" fill="url(#pOld)"/><rect width="400" height="300" fill="url(#pOldg)"/></svg></div>
+      <div class="viz-layer viz-new"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="pNew" width="80" height="44" patternUnits="userSpaceOnUse"><rect width="80" height="44" fill="#20252E"/><rect x="1" y="1" width="38" height="20" rx="2" fill="#3A414D"/><rect x="41" y="1" width="38" height="20" rx="2" fill="#3A414D"/><rect x="-19" y="23" width="38" height="20" rx="2" fill="#3A414D"/><rect x="21" y="23" width="38" height="20" rx="2" fill="#3A414D"/><rect x="61" y="23" width="38" height="20" rx="2" fill="#3A414D"/></pattern><linearGradient id="pNewg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".14"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient></defs><rect width="400" height="300" fill="url(#pNew)"/><rect width="400" height="300" fill="url(#pNewg)"/></svg></div>
+      <div class="viz-wand"><span class="viz-mist"></span></div>
+      <span class="viz-tag viz-tag-l">Before</span><span class="viz-tag viz-tag-r">Restored</span>
+    </figure>
+  </div>
+</section>
+
+<section class="band tint" id="why">
   <div class="wrap">
-    <h2 class="reveal">Seal it instead of <span>replacing it</span></h2>
-    <p class="sub reveal" style="--d:.1s">A full tear-off is expensive and disruptive. A quality sealant coating renews the roof you already have.</p>
-    <div class="grid">
-      <div class="reveal" style="--d:.05s"><div class="card">
-        <div class="icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.7S5 10 5 14.5a7 7 0 0 0 14 0C19 10 12 2.7 12 2.7z"/><path d="M4 4l16 16"/></svg></div>
-        <h3>Stops leaks</h3>
-        <p>The sealant fills cracks, seams and worn spots so water stays out of your home.</p>
-      </div></div>
-      <div class="reveal" style="--d:.25s"><div class="card">
-        <div class="icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M4.9 6.5l14.2 11M19.1 6.5L4.9 17.5"/><path d="M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5"/></svg></div>
-        <h3>Built for UP weather</h3>
-        <p>A protective layer against heavy snow, ice, freeze-thaw cycles and summer sun.</p>
-      </div></div>
-      <div class="reveal" style="--d:.45s"><div class="card">
-        <div class="icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
-        <h3>Adds years of life</h3>
-        <p>Extend the life of the roof you have and put off the cost of a full replacement.</p>
-      </div></div>
+    <h2 class="reveal">Why <span>restore</span> instead of replace</h2>
+    <p class="sub reveal" style="--d:.1s">A full tear-off is expensive, loud and wasteful. Restoration renews the roof you already have.</p>
+    <div class="grid grid-3">
+      <div class="reveal" style="--d:.05s"><div class="card"><div class="icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.7S5 10 5 14.5a7 7 0 0 0 14 0C19 10 12 2.7 12 2.7z"/><path d="M4 4l16 16"/></svg></div><h3>Stops leaks</h3><p>The sealant fills cracks, seams and worn spots so water stays out of your home.</p></div></div>
+      <div class="reveal" style="--d:.15s"><div class="card"><div class="icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M4.9 6.5l14.2 11M19.1 6.5L4.9 17.5"/><path d="M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5"/></svg></div><h3>Built for UP weather</h3><p>Protection against heavy snow, ice, freeze-thaw cycles and summer sun.</p></div></div>
+      <div class="reveal" style="--d:.25s"><div class="card"><div class="icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Adds years of life</h3><p>Extend the life of the roof you have and put off the cost of a full replacement.</p></div></div>
+      <div class="reveal" style="--d:.05s"><div class="card"><div class="icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h15a3 3 0 1 1-3 3"/><path d="M3 16h7"/></svg></div><h3>Holds up to wind</h3><p>Flexible shingles lie flat and stay sealed, so the wind has less to grab onto.</p></div></div>
+      <div class="reveal" style="--d:.15s"><div class="card"><div class="icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M12 14l1 2 2 .3-1.5 1.4.4 2.1-1.9-1-1.9 1 .4-2.1L9 16.3l2-.3z"/></svg></div><h3>Refreshes curb appeal</h3><p>Faded, chalky shingles look richer and more even after treatment.</p></div></div>
+      <div class="reveal" style="--d:.25s"><div class="card"><div class="icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 19H4.8a1.8 1.8 0 0 1-1.6-2.7L7.2 9"/><path d="M11 19h8.2a1.8 1.8 0 0 0 1.6-2.7l-1.2-2"/><path d="M14 16l-3 3 3 3"/><path d="M8.3 13.1 7.2 9 3.1 10.1"/><path d="m9.3 5.6 1.2-2a1.8 1.8 0 0 1 3 0l4 6.7"/><path d="m13.4 9.4 4.1 1.1 1.1-4.1"/></svg></div><h3>Less landfill waste</h3><p>No tear-off means your old shingles stay on your roof, not in a dump.</p></div></div>
     </div>
   </div>
 </section>
 
-<section class="band steps" id="how">
+<section class="band dark" id="candidate">
+  <div class="wrap cand">
+    <div class="cand-text reveal">
+      <h2>Is your roof a <span>good fit?</span></h2>
+      <p class="sub">Restoration works best on asphalt shingle roofs that are aging but still intact. Give us a call if you're noticing any of these:</p>
+    </div>
+    <ul class="cand-list">
+      <li class="reveal" style="--d:.05s"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#002F6C"/><path d="M7 12.5l3 3 7-7" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Faded or chalky shingles</b>Color washed out from years of sun.</span></li>
+      <li class="reveal" style="--d:.12s"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#002F6C"/><path d="M7 12.5l3 3 7-7" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Granules in your gutters</b>Shingles shedding their protective grit.</span></li>
+      <li class="reveal" style="--d:.19s"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#002F6C"/><path d="M7 12.5l3 3 7-7" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Brittle or curling edges</b>Shingles losing their flexibility.</span></li>
+      <li class="reveal" style="--d:.26s"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#002F6C"/><path d="M7 12.5l3 3 7-7" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>A roof that's getting older</b>Not failing yet, but showing its age.</span></li>
+    </ul>
+    <div class="cand-cta reveal" style="--d:.3s">
+      <p>Not sure? We'll take a look and tell you honestly whether restoration makes sense or whether you need a new roof.</p>
+      <div class="cta"><a href="#estimate" class="btn btn-white">Get an Estimate</a><a href="tel:9063692886" class="btn btn-ghost">Call 906-369-2886</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="how">
   <div class="wrap">
     <h2 class="reveal">Three simple <span>steps</span></h2>
     <div class="grid">
       <div class="step reveal" style="--d:.05s"><div class="num">01</div><h3>Reach out</h3><p>Fill out the form below or call us at 906-369-2886.</p><div class="bar"><i></i></div></div>
-      <div class="step reveal" style="--d:.25s"><div class="num">02</div><h3>Get your estimate</h3><p>We look at your roof and give you a clear price for the job.</p><div class="bar"><i></i></div></div>
-      <div class="step reveal" style="--d:.45s"><div class="num">03</div><h3>We seal it</h3><p>Our crew cleans, preps and applies the sealant. Your roof is protected.</p><div class="bar"><i></i></div></div>
+      <div class="step reveal" style="--d:.25s"><div class="num">02</div><h3>Inspection and quote</h3><p>We check your roof's condition and give you a clear price for the job.</p><div class="bar"><i></i></div></div>
+      <div class="step reveal" style="--d:.45s"><div class="num">03</div><h3>Restore and walk-around</h3><p>We clean, prep and spray your roof, then do a final walk-around with you when we're done.</p><div class="bar"><i></i></div></div>
     </div>
   </div>
 </section>
@@ -407,6 +492,20 @@ footer a{color:#fff;font-weight:700;text-decoration:none}
     <a href="tel:9063692886" class="btn btn-white reveal" style="--d:.15s">Call 906-369-2886</a>
   </div>
 </div>
+
+<section class="band tint" id="faq">
+  <div class="wrap faq-wrap">
+    <h2 class="reveal">Common <span>questions</span></h2>
+    <div class="faq">
+      <details class="faq-item reveal" style="--d:0.00s"><summary>How is this different from getting a new roof?<span class="faq-icon" aria-hidden="true"></span></summary><div class="faq-a"><p>A replacement tears off your shingles and installs new ones. Restoration keeps the roof you have and brings the shingles back to life with a sprayed-on sealant. There's no tear-off, it's much faster, and it costs about 30% of a new roof on average.</p></div></details>
+      <details class="faq-item reveal" style="--d:0.06s"><summary>What kind of roofs can you treat?<span class="faq-icon" aria-hidden="true"></span></summary><div class="faq-a"><p>Restoration is made for asphalt shingle roofs. We'll confirm whether yours is a good fit when we inspect it.</p></div></details>
+      <details class="faq-item reveal" style="--d:0.12s"><summary>Will it hold up to Upper Peninsula winters?<span class="faq-icon" aria-hidden="true"></span></summary><div class="faq-a"><p>That's what it's for. The treatment helps shingles stay flexible and sealed through snow, ice, freeze-thaw cycles and summer sun.</p></div></details>
+      <details class="faq-item reveal" style="--d:0.18s"><summary>How much does it cost?<span class="faq-icon" aria-hidden="true"></span></summary><div class="faq-a"><p>On average, about 30% of what a full replacement would cost. Use the calculator above for a ballpark. Your exact quote depends on the size and condition of your roof.</p></div></details>
+      <details class="faq-item reveal" style="--d:0.24s"><summary>How long does the job take?<span class="faq-icon" aria-hidden="true"></span></summary><div class="faq-a"><p>Far less time than a replacement. We'll give you a time estimate along with your quote.</p></div></details>
+      <details class="faq-item reveal" style="--d:0.30s"><summary>What if my roof is too far gone?<span class="faq-icon" aria-hidden="true"></span></summary><div class="faq-a"><p>We'll tell you. If restoration won't do the job, we'll say so up front instead of selling you something that won't help.</p></div></details>
+    </div>
+  </div>
+</section>
 
 <section class="band" id="estimate">
   <div class="wrap est">
